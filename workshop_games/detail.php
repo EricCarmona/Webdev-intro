@@ -4,16 +4,16 @@ $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 
 if ($id === false || $id === null || $id < 1) {
     http_response_code(400);
-    exit("ID de producto no válido.");
+    exit("Invalid product ID.");
 }
 
-$statement = $pdo->prepare("SELECT id, name, price, description, img FROM producten WHERE id = ?");
+$statement = $pdo->prepare("SELECT id, name, price, description, trailer, img FROM producten WHERE id = ?");
 $statement->execute([$id]);
 $product = $statement->fetch();
 
 if (!$product) {
     http_response_code(404);
-    exit("Producto no encontrado.");
+    exit("Product not found.");
 }
 ?>
 <!DOCTYPE html>
@@ -46,6 +46,7 @@ if (!$product) {
                 <?php if (!empty($product["description"])): ?>
                     <p><?= nl2br(htmlspecialchars($product["description"], ENT_QUOTES, "UTF-8")) ?></p>
                 <?php endif; ?>
+                <a href="<?= htmlspecialchars($product["trailer"], ENT_QUOTES, "UTF-8") ?>" class="button" target="_blank" >Trailer</a>
                 <a href="order.php?id=<?= (int) $product["id"] ?>" class="button">Order</a>
             </div>
         </div>

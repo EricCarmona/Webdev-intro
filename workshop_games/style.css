@@ -125,9 +125,9 @@ header {
     background-color: #7631ad;
 }
 
-/* Orden */
+/* Order form */
 
-/* Formulier: maximaal 400px breed */
+/* Order form: maximum width of 400px */
 .formulier {
     width: 100%;
     max-width: 400px;
@@ -135,18 +135,17 @@ header {
     text-align: left;
 }
 
-/* Elk veld: label boven het invoervak, ruimte eronder */
+/* Each field: label above the input with space below */
 .veld {
     margin-bottom: 15px;
 }
 
 .veld label {
-    display: block;          /* label op een eigen regel */
+    display: block;          /* Put the label on its own line */
     margin-bottom: 5px;
     font-weight: bold;
 }
 
-/* Alle invoervelden even breed */
 .veld input,
 .veld select {
     width: 100%;

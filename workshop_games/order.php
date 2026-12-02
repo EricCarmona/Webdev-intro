@@ -4,7 +4,7 @@ $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 
 if ($id === false || $id === null || $id < 1) {
     http_response_code(400);
-    exit("ID de producto no válido.");
+    exit("Invalid product ID.");
 }
 
 $statement = $pdo->prepare("SELECT id, name, price, img FROM producten WHERE id = ?");
@@ -13,7 +13,7 @@ $product = $statement->fetch();
 
 if (!$product) {
     http_response_code(404);
-    exit("Producto no encontrado.");
+    exit("Product not found.");
 }
 ?>
 <!DOCTYPE html>
@@ -39,29 +39,29 @@ if (!$product) {
             </div>
             <div class="game-content">
                 <form class="formulier" method="post">
-                    <h2>Bestellen: <?= htmlspecialchars($product["name"], ENT_QUOTES, "UTF-8") ?></h2>
+                    <h2>Order: <?= htmlspecialchars($product["name"], ENT_QUOTES, "UTF-8") ?></h2>
                     <?php if ($product["price"] !== null): ?>
                         <p class="price">&euro; <?= number_format((float) $product["price"], 2) ?></p>
                     <?php endif; ?>
                     <input type="hidden" name="product_id" value="<?= (int) $product["id"] ?>">
                     <div class="veld">
-                        <label for="voornaam">Voornaam</label>
+                        <label for="voornaam">First name</label>
                         <input type="text" id="voornaam" name="voornaam" required>
                     </div>
                     <div class="veld">
-                        <label for="achternaam">Achternaam</label>
+                        <label for="achternaam">Last name</label>
                         <input type="text" id="achternaam" name="achternaam" required>
                     </div>
                     <div class="veld">
-                        <label for="email">E-mailadres</label>
+                        <label for="email">Email address</label>
                         <input type="email" id="email" name="email" required>
                     </div>
                     <div class="veld">
-                        <label for="aantal">Aantal</label>
+                        <label for="aantal">Quantity</label>
                         <input type="number" id="aantal" name="aantal" min="1" max="10" value="1" required>
                     </div>
                     <div class="veld">
-                        <label for="editie">Editie</label>
+                        <label for="editie">Edition</label>
                         <select id="editie" name="editie">
                             <option value="standard">Standard</option>
                             <option value="support">Support</option>
@@ -70,9 +70,9 @@ if (!$product) {
                     </div>
                     <div class="veld checkbox-veld">
                         <input type="checkbox" id="voorwaarden" name="voorwaarden" required>
-                        <label for="voorwaarden">Ik ga akkoord met de voorwaarden</label>
+                        <label for="voorwaarden">I agree to the terms and conditions</label>
                     </div>
-                    <button type="submit" class="button">Bestelling plaatsen</button>
+                    <button type="submit" class="button">Place order</button>
                 </form>
             </div>
         </div>
