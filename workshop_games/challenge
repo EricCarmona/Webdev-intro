@@ -1,0 +1,19 @@
+* Challenge 1.1 – CSS Diner 🌶️ (10 XP)
+
+Schrijf de 3 selectors op die je nog niet kende, met in eigen woorden wat ze doen.
+:first-child = kies het eerste kind
+B + A = jij kiest voor de broers van hiernaast
+A ~ B = het is de 'general sibling'-combinator
+==========================
+
+* Challenge 1.2 – Flexbox Defense 🌶️🌶️ (20 XP)
+
+align-items line 95 style.css
+===========================
+
+* Challenge 1.3 – Grid Garden 🌶️🌶️ (20 XP)
+
+grid-column: 1 / 3; = begin bij verticale lijn 1 en loop door tot verticale lijn 3.
+===========================
+
+* Challenge 1.4 – Speedrun: kopieer de kaart 🌶️🌶️ (20 XP)

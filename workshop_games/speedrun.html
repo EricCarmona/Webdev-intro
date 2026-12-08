@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productkaart Speedrun</title>
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f4f4;
+            font-family: Arial, sans-serif;
+        }
+
+        .productkaart {
+            width: 300px;
+            overflow: hidden;
+            border-radius: 16px;
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .productkaart img {
+            display: block;
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .productinfo {
+            padding: 16px;
+        }
+
+        .productnaam {
+            margin: 0 0 16px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .productregel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .prijs {
+            margin: 0;
+        }
+
+        .toevoegknop {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 0;
+            border-radius: 50%;
+            background-color: #222;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <article class="productkaart">
+        <img src="./workshop_2/images/images.webp" alt="Nike Air Max 90">
+        <div class="productinfo">
+            <h1 class="productnaam">Nike Air Max 90</h1>
+            <div class="productregel">
+                <p class="prijs">&euro; 149,99</p>
+                <button class="toevoegknop" type="button" aria-label="Voeg toe aan winkelwagen">+</button>
+            </div>
+        </div>
+    </article>
+</body>
+
+</html>
